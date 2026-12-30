@@ -1,0 +1,429 @@
+<!------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+
+<!------------------------------------------------------------------------------------------------->
+
+<html lang="en" class="scrollbar-gutter-stable scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-900">
+
+<!------------------------------------------------------------------------------------------------->
+
+<head>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta charset="UTF-8">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <title>{{ page_user }} — Movies & Series</title>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/12075/12075589.png">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+
+        .is-dragging-grid, .is-dragging-grid * { cursor: grabbing !important; }
+
+        .is-dragging-grid [data-edit-badge], [data-poster-box]:has([data-action]:hover) [data-edit-badge] { opacity: 0 !important; }
+
+    </style>
+    
+    <!------------------------------------------------------------------------------------------------->
+
+</head>
+
+<!------------------------------------------------------------------------------------------------->
+
+<body data-page-user="{{ page_user }}" data-db-version="{{ db_version }}" class="bg-slate-950 text-white select-none font-[montserrat]">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <header id="top_bar">
+
+        <div id="normal_header" class="max-w-6xl mx-auto px-4 py-8">
+
+            <div class="flex justify-between items-center gap-4">
+
+            <!------------------------------------------------------------------------------------------------->
+
+            <div class="h-10 flex gap-4">
+
+                <a href="/" title="Users" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </a>
+
+                % if can_edit:
+
+                    <div title="Edit" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-pen-to-square"></i>
+
+                    </div>
+
+                % elif current_user and current_user != page_user:
+
+                    <div id="intersection_button" title="In common with {{ current_user }}" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                    </div>
+
+                % end
+
+            </div>
+
+            <!------------------------------------------------------------------------------------------------->
+
+            <div class="h-10 flex gap-4">
+
+                % if current_user:
+
+                    <a href="/{{ current_user }}" class="px-4 border-2 border-slate-800 rounded-md flex items-center gap-2 hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <div class="text-sm">{{ current_user }}</div>
+
+                    </a>
+
+                    <div id="logout_button" title="Logout" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                    </div>
+
+                % else:
+
+                    <div id="auth_button" class="px-4 border-2 border-slate-800 rounded-md flex items-center gap-2 hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <div class="text-sm">guest</div>
+
+                    </div>
+
+                % end
+
+            </div>
+
+            <!------------------------------------------------------------------------------------------------->
+
+            </div>
+
+        </div>
+
+        % if can_edit:
+
+            <div id="edit_bar" class="hidden max-w-6xl mx-auto px-4 py-8 justify-between items-center gap-4">
+
+                <div class="relative flex-1 min-w-0 flex items-center">
+
+                    <span class="pointer-events-none absolute left-3 text-slate-400 text-sm"><i class="fa-solid fa-magnifying-glass"></i></span>
+
+                    <input id="tmdb_search" type="text" class="h-10 w-full bg-slate-900 border-2 border-slate-800 rounded-md pl-10 pr-9 text-sm text-white outline-none focus:border-slate-600 select-text">
+
+                    <span id="tmdb_search_spinner" class="hidden pointer-events-none absolute right-3 text-slate-400 text-sm"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+
+                </div>
+
+                <div class="h-10 flex gap-4">
+
+                    <div id="edit_cancel" title="Cancel" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </div>
+
+                    <div id="edit_save" title="Save" class="w-10 border-2 border-slate-800 rounded-md flex justify-center items-center bg-slate-900 hover:bg-slate-800 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        % end
+
+    </header>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <div class="max-w-6xl mx-auto px-4 pb-8 flex flex-col gap-8">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        % if can_edit:
+
+            <div id="tmdb_results" class="hidden flex-col gap-3">
+
+                <div id="tmdb_results_body" class="overflow-x-auto overflow-y-hidden overscroll-contain scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-900"></div>
+
+            </div>
+
+        % end
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div id="watchlist_grid" class="relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 transition-opacity duration-300">
+            
+            % for item in database:
+
+                <div data-card data-year="{{ item.get('year', '') }}" data-rate="{{ item.get('rate', '') }}" data-time="{{ item.get('time', '') }}" data-imdb="{{ item.get('imdb_url', '') }}" data-youtube="{{ item.get('youtube_url', '') }}" data-common="{{ '1' if item.get('common') else '' }}" title="{{ item.get('title', '') }}">
+
+                    <div data-poster-box class="relative group aspect-2/3 rounded-md bg-slate-800 overflow-hidden cursor-pointer animate-pulse">
+
+                        % if item.get('poster_url'):
+
+                            <img src="{{ item['poster_url'] }}" alt="{{ item.get('title', '') }}" loading="lazy" decoding="async" draggable="false" class="w-full h-full object-cover opacity-0 transition-[filter,opacity] duration-300 hover:brightness-120">
+
+                        % else:
+
+                            <img alt="{{ item.get('title', '') }}" loading="lazy" decoding="async" draggable="false" class="w-full h-full object-cover opacity-0 transition-[filter,opacity] duration-300 hover:brightness-120">
+
+                        % end
+
+                        % if can_edit:
+
+                            <div data-edit-badge class="hidden pointer-events-none absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center">
+
+                                <i class="fa-solid fa-grip-vertical text-white text-xl"></i>
+
+                            </div>
+
+                            <div data-edit-controls class="hidden pointer-events-none absolute inset-x-2 top-2 z-10 justify-between items-center">
+
+                                <div data-action="poster" title="Change poster" class="pointer-events-auto size-8 border-2 border-slate-800 bg-slate-950/85 hover:bg-slate-900 rounded-md flex justify-center items-center text-white text-xs transition-colors duration-200 cursor-pointer">
+
+                                    <i class="fa-solid fa-images"></i>
+
+                                </div>
+
+                                <div data-action="remove" title="Delete" class="pointer-events-auto size-8 border-2 border-slate-800 bg-slate-950/85 hover:bg-slate-900 rounded-md flex justify-center items-center text-white text-xs transition-colors duration-200 cursor-pointer">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </div>
+
+                            </div>
+
+                            <div data-edit-controls class="hidden pointer-events-none absolute inset-x-2 bottom-2 z-10 justify-start items-center">
+
+                                <div data-action="refresh" title="Refresh data" class="pointer-events-auto size-8 border-2 border-slate-800 bg-slate-950/85 hover:bg-slate-900 rounded-md flex justify-center items-center text-white text-xs transition-colors duration-200 cursor-pointer">
+
+                                    <i class="fa-solid fa-rotate-right"></i>
+
+                                </div>
+
+                            </div>
+
+                        % end
+
+                    </div>
+
+                </div>
+            
+            % end
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </div>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <div id="overlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs hidden justify-center items-center py-4 overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-900 opacity-0 transition-opacity duration-100">
+
+        <div class="w-full max-w-6xl px-4 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-8">
+
+            <div id="overlay_left" class="w-[clamp(0px,calc(42dvh_-_4rem),80dvw)] lg:w-52 flex flex-col items-center gap-4 shrink-0">
+
+                <a id="overlay_link" href="#" target="_blank" rel="noopener noreferrer" class="relative w-full aspect-2/3 rounded-md bg-slate-800 overflow-hidden shrink-0">
+
+                    <img id="overlay_image" src="" alt="" decoding="async" class="w-full h-full object-cover">
+
+                </a>
+
+                <div id="overlay_info" class="w-full flex flex-col items-center justify-center text-center gap-2 select-text">
+
+                    <div class="h-10 w-full flex items-center justify-center">
+
+                        <div id="overlay_title" class="text-xs sm:text-sm leading-5 font-semibold tracking-wide text-balance line-clamp-2"></div>
+
+                    </div>
+
+                    <div id="overlay_meta" class="h-12 w-full flex items-center justify-center text-xs leading-6 text-slate-400 whitespace-pre-wrap"></div>
+
+                </div>
+
+                <div id="overlay_controls" class="flex items-center gap-4 shrink-0">
+
+                    <div id="overlay_prev" title="Previous" class="size-10 border-2 border-slate-800 bg-slate-950/80 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </div>
+
+                    <div id="overlay_reroll" title="Random" class="size-10 border-2 border-slate-800 bg-slate-950/80 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-dice"></i>
+
+                    </div>
+
+                    <div id="overlay_next" title="Next" class="size-10 border-2 border-slate-800 bg-slate-950/80 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="overlay_trailer_wrap" class="w-full max-w-[34rem] lg:max-w-none lg:w-auto aspect-video rounded-md bg-slate-900 overflow-hidden shrink-0">
+
+                <iframe id="overlay_trailer" class="w-full h-full" title="Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                <div id="overlay_trailer_empty" class="hidden w-full h-full items-center justify-center border-2 border-slate-800 rounded-md text-slate-700 text-4xl">
+
+                    <i class="fa-solid fa-film"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    % if can_edit:
+
+        <div id="poster_modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs hidden justify-center items-center p-4">
+
+            <div class="w-full max-w-6xl max-h-[90dvh] flex flex-col gap-4 p-4 border-2 border-slate-800 rounded-md bg-slate-950">
+
+                <div class="flex items-center justify-between gap-3">
+
+                    <div id="poster_modal_title" class="text-sm sm:text-base font-semibold truncate whitespace-pre-wrap"></div>
+
+                    <div id="poster_modal_close" class="w-9 h-9 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer shrink-0">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </div>
+
+                </div>
+
+                <div id="poster_modal_body" class="overflow-x-auto overflow-y-hidden overscroll-contain pb-2 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-900"></div>
+
+            </div>
+
+        </div>
+
+        <div id="duplicate_modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs hidden justify-center items-center p-4">
+
+            <div class="w-full max-w-md flex flex-col gap-4 p-4 border-2 border-slate-800 rounded-md bg-slate-950">
+
+                <div id="duplicate_modal_text" class="text-sm sm:text-base text-white leading-relaxed"></div>
+
+                <div class="flex justify-end gap-3">
+
+                    <div id="duplicate_cancel" class="px-4 h-10 border-2 border-slate-800 rounded-md flex items-center text-sm tracking-wider font-semibold hover:bg-slate-900 transition-colors duration-300 cursor-pointer">CANCEL</div>
+
+                    <div id="duplicate_replace" class="px-4 h-10 border-2 border-slate-800 rounded-md flex items-center text-sm tracking-wider font-semibold bg-slate-900 hover:bg-slate-800 transition-colors duration-300 cursor-pointer">REPLACE AT TOP</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    % end
+
+    <!------------------------------------------------------------------------------------------------->
+
+    % if not current_user:
+
+        <div id="auth_modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs hidden justify-center items-center p-4">
+
+            <form id="auth_form" action="/api/v1/login" method="POST" class="w-full max-w-sm flex flex-col gap-4 p-4 border-2 border-slate-800 rounded-md bg-slate-950">
+
+                <div class="flex items-center justify-between gap-3">
+
+                    <div class="text-sm font-semibold tracking-wider">LOGIN</div>
+
+                    <div id="auth_close" class="w-9 h-9 border-2 border-slate-800 rounded-md flex justify-center items-center hover:bg-slate-900 transition-colors duration-300 cursor-pointer">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </div>
+
+                </div>
+
+                <select id="auth_username" name="username" required class="h-10 w-full bg-slate-900 border-2 border-slate-800 rounded-md px-3 text-sm text-white outline-none focus:border-slate-600 cursor-pointer [color-scheme:dark]">
+
+                    % for name in all_users:
+
+                        <option value="{{ name }}" {{ 'selected' if name == page_user else '' }}>{{ name }}</option>
+
+                    % end
+
+                </select>
+
+                <input id="auth_password" name="password" type="password" placeholder="Password" autocomplete="current-password" required class="h-10 w-full bg-slate-900 border-2 border-slate-800 rounded-md px-3 text-sm text-white outline-none focus:border-slate-600 select-text">
+
+                <div id="auth_error" aria-live="polite" class="hidden text-xs text-red-400"></div>
+
+                <div class="flex justify-center">
+
+                    <button type="submit" class="px-4 h-10 border-2 border-slate-800 rounded-md flex items-center text-sm tracking-wider font-semibold bg-slate-900 hover:bg-slate-800 transition-colors duration-300 cursor-pointer">LOGIN</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    % end
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="/script.js"></script>
+
+    <!------------------------------------------------------------------------------------------------->
+    
+</body>
+
+<!------------------------------------------------------------------------------------------------->
+
+</html>
+
+<!------------------------------------------------------------------------------------------------->
