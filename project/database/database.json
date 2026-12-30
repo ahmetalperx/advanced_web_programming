@@ -1,0 +1,48 @@
+{
+
+    "alice" : [
+
+        {"title" : "Dune: Part Two", "year" : "2024", "rate" : "8.4", "time" : "2h 47m", "poster_url" : "https://image.tmdb.org/t/p/w780/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg", "imdb_url" : "https://www.imdb.com/title/tt15239678", "youtube_url" : "https://www.youtube.com/watch?v=U2Qp5pL3ovA"},
+        {"title" : "Dune", "year" : "2021", "rate" : "8.0", "time" : "2h 35m", "poster_url" : "https://image.tmdb.org/t/p/w780/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg", "imdb_url" : "https://www.imdb.com/title/tt1160419", "youtube_url" : "https://www.youtube.com/watch?v=w0HgHet0sxg"},
+        {"title" : "Inside Out 2", "year" : "2024", "rate" : "7.5", "time" : "1h 37m", "poster_url" : "https://image.tmdb.org/t/p/w780/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg", "imdb_url" : "https://www.imdb.com/title/tt22022452", "youtube_url" : "https://www.youtube.com/watch?v=u69y5Ie519M"},
+        {"title" : "Inside Out", "year" : "2015", "rate" : "8.1", "time" : "1h 35m", "poster_url" : "https://image.tmdb.org/t/p/w780/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg", "imdb_url" : "https://www.imdb.com/title/tt2096673", "youtube_url" : "https://www.youtube.com/watch?v=1HFv47QHWJU"},
+        {"title" : "Project Hail Mary", "year" : "2026", "rate" : "8.2", "time" : "2h 37m", "poster_url" : "https://image.tmdb.org/t/p/w780/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg", "imdb_url" : "https://www.imdb.com/title/tt12042730", "youtube_url" : "https://www.youtube.com/watch?v=Q2UjkMU_ZWQ"},
+        {"title" : "The Bad Guys 2", "year" : "2025", "rate" : "7.0", "time" : "1h 44m", "poster_url" : "https://image.tmdb.org/t/p/w780/26oSPnq0ct59l07QOXZKyzsiRtN.jpg", "imdb_url" : "https://www.imdb.com/title/tt30017619", "youtube_url" : "https://www.youtube.com/watch?v=HvLHYox_Vq8"},
+        {"title" : "The Bad Guys", "year" : "2022", "rate" : "6.9", "time" : "1h 40m", "poster_url" : "https://image.tmdb.org/t/p/w780/7qop80YfuO0BwJa1uXk1DXUUEwv.jpg", "imdb_url" : "https://www.imdb.com/title/tt8115900", "youtube_url" : "https://www.youtube.com/watch?v=zpDuBXB_glk"},
+        {"title" : "Elemental", "year" : "2023", "rate" : "7.0", "time" : "1h 42m", "poster_url" : "https://image.tmdb.org/t/p/w780/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg", "imdb_url" : "https://www.imdb.com/title/tt15789038", "youtube_url" : "https://www.youtube.com/watch?v=hXzcyx9V0xw"},
+        {"title" : "Sing 2", "year" : "2021", "rate" : "7.3", "time" : "1h 50m", "poster_url" : "https://image.tmdb.org/t/p/w780/aWeKITRFbbwY8txG5uCj4rMCfSP.jpg", "imdb_url" : "https://www.imdb.com/title/tt6467266", "youtube_url" : "https://www.youtube.com/watch?v=EPZu5MA2uqI"},
+        {"title" : "Sing", "year" : "2016", "rate" : "7.1", "time" : "1h 48m", "poster_url" : "https://image.tmdb.org/t/p/w780/rwopfpHqPCYBSgBuZwkaXXqHp14.jpg", "imdb_url" : "https://www.imdb.com/title/tt3470600", "youtube_url" : "https://www.youtube.com/watch?v=GIgXWuLQPFY"},
+        {"title" : "Avatar: The Last Airbender", "year" : "2024", "rate" : "7.1", "time" : "2 seasons  -  15 episodes", "poster_url" : "https://image.tmdb.org/t/p/w780/lzZpWEaqzP0qVA5nkCc5ASbNcSy.jpg", "imdb_url" : "https://www.imdb.com/title/tt9018736", "youtube_url" : "https://www.youtube.com/watch?v=xEmlE9Ianuo"},
+        {"title" : "Barbarian", "year" : "2022", "rate" : "7.0", "time" : "1h 43m", "poster_url" : "https://image.tmdb.org/t/p/w780/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg", "imdb_url" : "https://www.imdb.com/title/tt15791034", "youtube_url" : "https://www.youtube.com/watch?v=Dr89pmKrqkI"}
+
+    ],
+
+    "bob" : [
+
+        {"title" : "Dune: Part Two", "year" : "2024", "rate" : "8.4", "time" : "2h 47m", "poster_url" : "https://image.tmdb.org/t/p/w780/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg", "imdb_url" : "https://www.imdb.com/title/tt15239678", "youtube_url" : "https://www.youtube.com/watch?v=U2Qp5pL3ovA"},
+        {"title" : "Inside Out 2", "year" : "2024", "rate" : "7.5", "time" : "1h 37m", "poster_url" : "https://image.tmdb.org/t/p/w780/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg", "imdb_url" : "https://www.imdb.com/title/tt22022452", "youtube_url" : "https://www.youtube.com/watch?v=u69y5Ie519M"},
+        {"title" : "Ready or Not", "year" : "2019", "rate" : "6.9", "time" : "1h 36m", "poster_url" : "https://image.tmdb.org/t/p/w780/oJD9KQFoObZmxAS1je56SIFVNJt.jpg", "imdb_url" : "https://www.imdb.com/title/tt7798634", "youtube_url" : "https://www.youtube.com/watch?v=LBwfO9Hj6oQ"},
+        {"title" : "The Belko Experiment", "year" : "2017", "rate" : "6.2", "time" : "1h 29m", "poster_url" : "https://image.tmdb.org/t/p/w780/faJK0dP3S92kQoKtO4LZMjy41kf.jpg", "imdb_url" : "https://www.imdb.com/title/tt1082807", "youtube_url" : "https://www.youtube.com/watch?v=gpLvBkMfqUE"},
+        {"title" : "Would You Rather", "year" : "2013", "rate" : "5.7", "time" : "1h 33m", "poster_url" : "https://image.tmdb.org/t/p/w780/pvnfg5698V8y8vLBVl12b76SO35.jpg", "imdb_url" : "https://www.imdb.com/title/tt1999995", "youtube_url" : "https://www.youtube.com/watch?v=zG2z4ng2ghU"},
+        {"title" : "Greenland", "year" : "2020", "rate" : "6.4", "time" : "2h", "poster_url" : "https://image.tmdb.org/t/p/w780/bNo2mcvSwIvnx8K6y1euAc1TLVq.jpg", "imdb_url" : "https://www.imdb.com/title/tt7737786", "youtube_url" : "https://www.youtube.com/watch?v=d4s9XNChIRk"},
+        {"title" : "Greenland 2: Migration", "year" : "2026", "rate" : "5.2", "time" : "1h 38m", "poster_url" : "https://image.tmdb.org/t/p/w780/z2tqCJLsw6uEJ8nJV8BsQXGa3dr.jpg", "imdb_url" : "https://www.imdb.com/title/tt14850054", "youtube_url" : "https://www.youtube.com/watch?v=hiD3zk0ZRFg"},
+        {"title" : "Avatar: The Last Airbender", "year" : "2024", "rate" : "7.1", "time" : "2 seasons  -  15 episodes", "poster_url" : "https://image.tmdb.org/t/p/w780/lzZpWEaqzP0qVA5nkCc5ASbNcSy.jpg", "imdb_url" : "https://www.imdb.com/title/tt9018736", "youtube_url" : "https://www.youtube.com/watch?v=xEmlE9Ianuo"},
+        {"title" : "Evan Almighty", "year" : "2007", "rate" : "5.5", "time" : "1h 36m", "poster_url" : "https://image.tmdb.org/t/p/w780/blI1ioXbgJWOJ3PbcBuSV65Ebwu.jpg", "imdb_url" : "https://www.imdb.com/title/tt0413099", "youtube_url" : "https://www.youtube.com/watch?v=R1QArbkQsVw"},
+        {"title" : "Luck", "year" : "2022", "rate" : "6.5", "time" : "1h 45m", "poster_url" : "https://image.tmdb.org/t/p/w780/1HOYvwGFioUFL58UVvDRG6beEDm.jpg", "imdb_url" : "https://www.imdb.com/title/tt7214954", "youtube_url" : "https://www.youtube.com/watch?v=xSG5UX0EQVg"}
+
+    ],
+
+    "charlie" : [
+
+        {"title" : "Dune", "year" : "2021", "rate" : "8.0", "time" : "2h 35m", "poster_url" : "https://image.tmdb.org/t/p/w780/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg", "imdb_url" : "https://www.imdb.com/title/tt1160419", "youtube_url" : "https://www.youtube.com/watch?v=w0HgHet0sxg"},
+        {"title" : "Sing", "year" : "2016", "rate" : "7.1", "time" : "1h 48m", "poster_url" : "https://image.tmdb.org/t/p/w780/rwopfpHqPCYBSgBuZwkaXXqHp14.jpg", "imdb_url" : "https://www.imdb.com/title/tt3470600", "youtube_url" : "https://www.youtube.com/watch?v=GIgXWuLQPFY"},
+        {"title" : "Elemental", "year" : "2023", "rate" : "7.0", "time" : "1h 42m", "poster_url" : "https://image.tmdb.org/t/p/w780/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg", "imdb_url" : "https://www.imdb.com/title/tt15789038", "youtube_url" : "https://www.youtube.com/watch?v=hXzcyx9V0xw"},
+        {"title" : "Barbarian", "year" : "2022", "rate" : "7.0", "time" : "1h 43m", "poster_url" : "https://image.tmdb.org/t/p/w780/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg", "imdb_url" : "https://www.imdb.com/title/tt15791034", "youtube_url" : "https://www.youtube.com/watch?v=Dr89pmKrqkI"},
+        {"title" : "Ready or Not", "year" : "2019", "rate" : "6.9", "time" : "1h 36m", "poster_url" : "https://image.tmdb.org/t/p/w780/oJD9KQFoObZmxAS1je56SIFVNJt.jpg", "imdb_url" : "https://www.imdb.com/title/tt7798634", "youtube_url" : "https://www.youtube.com/watch?v=LBwfO9Hj6oQ"},
+        {"title" : "Welcome to Eden", "year" : "2022", "rate" : "5.7", "time" : "2 seasons  -  16 episodes", "poster_url" : "https://image.tmdb.org/t/p/w780/iZSmq8iOupIIirR7rsvLqp5Ghi2.jpg", "imdb_url" : "https://www.imdb.com/title/tt13457822", "youtube_url" : "https://www.youtube.com/watch?v=dAY_u4jQxuA"}
+
+    ],
+
+    "demo" : []
+
+}
