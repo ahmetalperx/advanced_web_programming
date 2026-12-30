@@ -33,33 +33,90 @@ This repository contains the **Final Course Project** and the complete **Laborat
 
 * **Location:** [`project/`](project/)
 * **Status:** Approved by prof. dr. sc. Ivica Lukić (16 Oct 2026) & Completed
-* **Stack:** Python (`Bottle` + `Waitress` + `httpx`), JSON file persistence, HTML/SimpleTemplate, `Tailwind CSS`, Vanilla JavaScript
+* **Stack:** Python (`Bottle` + `Waitress` + `httpx`), JSON File Persistence, HTML (`SimpleTemplate`), `Tailwind CSS`, Vanilla JavaScript
 
-### Key Features
-* **Home Directory (`/`):** Animated diagonal poster collage backdrop built from unique watchlist posters, live user search (`/` focus shortcut, `Enter` quick navigation, `Escape` clear), and active-user highlight.
-* **User Profiles (`/<username>`):** Responsive 2–6 column poster grid with IMDb, rating, runtime, release year, and YouTube trailer embed inside a full-screen detail overlay (keyboard arrows, previous/next, random picker).
-* **Intersection Comparison:** Logged-in users viewing another profile can toggle the intersection filter to show only titles shared between both lists.
-* **Interactive Edit Mode:**
-  * Pointer & touch 2D FLIP drag-and-drop card reordering with auto-scroll.
-  * Live TMDB search, duplicate title detection/replacement prompt, multi-poster selector modal, and metadata refresh.
-  * Optimistic concurrency control (`db_version` + `409 Conflict`) and cross-tab `localStorage` synchronization to prevent silent overwrites across open tabs.
-* **Security & Performance:** Signed HTTP cookies, sliding-window per-user and global rate limiting, in-memory TTL API caching, atomic temp-file writes (`os.fsync` + `os.replace`), and strict URL sanitization.
+A lightweight multi-user watchlist web application where users can maintain ordered movie & TV series collections, explore other profiles with an intersection filter, watch trailers in a responsive overlay, and edit lists interactively with live TMDB/OMDb/Cinemeta metadata lookup.
 
-### Project Structure & Quick Run
+---
+
+### 🏗️ Architecture & File Layout
 
 ```text
 project/
 ├── backend/
-│   └── main.py          # Bottle REST API + Waitress server
+│   └── main.py          # Bottle REST API, Waitress server, rate limiting, cache & atomic persistence
 ├── database/
-│   └── database.json    # Sample dataset (4 demo accounts)
+│   └── database.json    # Single-file JSON database keyed by lowercase alphanumeric username
 ├── frontend/
-│   ├── index.html       # Home directory template
-│   ├── user.html        # Profile & overlay template
-│   └── script.js        # Client-side UI & interaction logic
+│   ├── index.html       # Home directory with diagonal poster collage backdrop & live search
+│   ├── user.html        # User profile grid, edit toolbar, trailer overlay & modals
+│   └── script.js        # Client-side state, 2D FLIP drag-and-drop, TMDB search & multi-tab sync
 ├── requirements.txt
 └── README.md
 ```
+
+---
+
+### 🔌 REST API & Route Reference
+
+| Method & Route | Auth | Purpose |
+| :--- | :--- | :--- |
+| `GET /` | Public | Renders home directory with deduplicated 11-row diagonal poster backdrop (`w185`) |
+| `GET /<username>` | Public | Renders user's profile grid (`w780`), intersection flags (if signed in), and `db_version` |
+| `POST /api/v1/login` | Public | Authenticates user with constant-time HMAC check and sets signed `HttpOnly` session cookie |
+| `POST /api/v1/logout` | Public | Clears the active session cookie |
+| `POST /api/v1/<username>/database` | Owner | Validates/sanitizes items and saves atomically with `db_version` check (`409` on conflict) |
+| `GET /api/v1/tmdb/search` | Signed in | Searches TMDB `/search/multi` (top 10 movies/TV shows) with parallel original-poster lookup |
+| `GET /api/v1/tmdb/details` | Signed in | Fetches details, trailers, up to 18 original-language posters, and IMDb rating (`refresh=1` bypasses cache) |
+| `GET /api/v1/status` | Public | Health check endpoint returning `{"status": "success", "status_code": 200}` |
+
+---
+
+### 🗂️ Data Model (`database/database.json`)
+
+Each user key maps to an ordered array of watchlist entries stored cleanly with 7 normalized fields:
+
+```json
+{
+    "title": "Dune: Part Two",
+    "year": "2024",
+    "rate": "8.4",
+    "time": "2h 47m",
+    "poster_url": "https://image.tmdb.org/t/p/w780/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "imdb_url": "https://www.imdb.com/title/tt15239678",
+    "youtube_url": "https://www.youtube.com/watch?v=U2Qp5pL3ovA"
+}
+```
+
+---
+
+### ✨ Key Features & User Workflows
+
+1. **Home Directory (`/`):**
+   * Collects unique posters across all users' lists and tiles 11 alternating diagonal strips behind a radial vignette.
+   * Includes live username filtering with stable container width while typing, `/` keyboard focus shortcut, `Enter` to jump to the matching profile, `Escape` to clear, and active-user styling when signed in.
+2. **User Profiles & Intersection Mode (`/<username>`):**
+   * Responsive 2–6 column poster grid with lazy decoding and clean film-icon placeholders when media is missing or broken.
+   * Clicking any poster opens a full-screen detail overlay displaying year, rating, runtime/seasons, linked IMDb poster, embedded YouTube trailer (`youtube-nocookie.com`), keyboard arrows (`←` / `→`), random picker (`fa-dice`), and viewport-matched sizing.
+   * When logged in on someone else's profile, the **Intersection** toggle (`fa-user-group`) filters the grid (and overlay navigation) to titles common to both users via IMDb ID or normalized `(title, year)`.
+3. **Interactive Edit Mode (Owner Only):**
+   * **2D FLIP Drag-and-Drop:** Smooth pointer & touch-hold reordering across grid rows with `Element.moveBefore` (with `insertBefore` fallback) and auto-scroll near viewport edges.
+   * **TMDB Live Search & Picker:** Debounced search (`300ms`), duplicate detection dialog (replace & move to top), and 2–6 column poster selection strip.
+   * **Per-Card Controls:** Swap poster from TMDB (`fa-images`), refresh metadata bypassing cache (`fa-rotate-right`), or delete item (`fa-trash`), with full snapshot rollback on **Cancel** and two-step `Escape` (clear search first, then exit edit mode).
+
+---
+
+### 🔒 Concurrency, Security & Performance
+
+* **Cross-Tab Conflict Prevention:** Every profile render computes a canonical SHA-256 `db_version` passed in `<body data-db-version="...">`. Saves send `{ items, version }` and run inside `threading.Lock()` — stale tabs receive `409 Conflict` without overwriting newer data, while non-editing open tabs sync automatically via `localStorage` `storage` events.
+* **Atomic Persistence:** Database writes flush to a temporary file via `tempfile.mkstemp` + `os.fsync()` and swap into place atomically with `os.replace()`.
+* **Rate Limiting & Caching:** Sliding-window rate limits per endpoint (`login`: `10/60s`, `db_save`: `20/60s`, `tmdb_search` & `tmdb_details`: `30/60s` per user + `100/60s` global, `page`: `120/60s`) plus an in-memory TTL cache (`600s`, max `512` entries).
+* **Input Sanitization:** Enforces `http(s)://` poster URLs, canonical `tt\d+` IMDb URLs, strict YouTube ID extraction (`https://www.youtube.com/watch?v=<id>`), `<= 1000` items per save, and `hmac.compare_digest` password verification.
+* **Multi-Source Metadata Fallback:** Combines TMDB (`/search/multi`, `/images`, `/videos`) with OMDb IMDb ratings and automatic fallback to public Cinemeta metadata (`v3-cinemeta.strem.io`), plus original-language poster priority with English/untagged fallback.
+
+---
+
+### 🚀 Running the Final Project Locally
 
 ```powershell
 cd project
@@ -69,7 +126,7 @@ python backend/main.py
 
 * Open `http://127.0.0.1:7860` in your browser.
 * **Demo Accounts:** `alice` / `alice`, `bob` / `bob`, `charlie` / `charlie`, `demo` / `demo` (empty starter list).
-* *(Optional)* Set `TMDB_API_KEY`, `OMDB_API_KEY`, and `COOKIE_SECRET` environment variables for live TMDB search and OMDb metadata lookups (IMDb ratings also fall back cleanly to Cinemeta when `OMDB_API_KEY` is unset).
+* *(Optional)* Set `TMDB_API_KEY`, `OMDB_API_KEY`, and `COOKIE_SECRET` environment variables for live TMDB search and OMDb lookups (IMDb ratings still resolve via Cinemeta if `OMDB_API_KEY` is unset).
 
 ---
 
