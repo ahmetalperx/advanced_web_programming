@@ -1,0 +1,172 @@
+<!------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+
+<!------------------------------------------------------------------------------------------------->
+
+<html lang="en" class="scrollbar-gutter-stable scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-900">
+
+<!------------------------------------------------------------------------------------------------->
+
+<head>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta charset="UTF-8">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <title>Movies & Series</title>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/12075/12075589.png">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+
+        @keyframes diag-scroll {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .diag-track {
+            will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .diag-track {
+                animation: diag-scroll var(--diag-duration, 40s) linear infinite;
+            }
+
+            .diag-row[data-dir="right"] .diag-track {
+                animation-direction: reverse;
+            }
+        }
+
+    </style>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</head>
+
+<!------------------------------------------------------------------------------------------------->
+
+<body class="bg-slate-950 text-white select-none font-[montserrat] min-h-dvh flex flex-col overflow-x-hidden">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    % if diag_rows:
+
+        <div id="diag_backdrop" aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+
+            <div id="diag_wall" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(112dvw+26dvh)] h-[calc(100dvh+20dvw)] flex flex-col gap-[0.7dvh] -rotate-10 opacity-65">
+
+                % for row in diag_rows:
+
+                    <div class="diag-row flex-1 min-h-0 overflow-hidden" data-dir="{{ row['dir'] }}">
+
+                        <div class="flex h-full w-max diag-track" style="--diag-duration: {{ row['duration'] }}s;">
+
+                            <div class="flex h-full gap-[0.8dvh] pr-[0.8dvh] shrink-0">
+
+                                % for item in row['half']:
+
+                                    <div class="h-full aspect-2/3 rounded-sm bg-slate-900 overflow-hidden shrink-0">
+
+                                        <img src="{{ item['poster_url'] }}" alt="" loading="eager" decoding="async" class="w-full h-full object-cover">
+
+                                    </div>
+
+                                % end
+
+                            </div>
+
+                            <div class="flex h-full gap-[0.8dvh] pr-[0.8dvh] shrink-0">
+
+                                % for item in row['half']:
+
+                                    <div class="h-full aspect-2/3 rounded-sm bg-slate-900 overflow-hidden shrink-0">
+
+                                        <img src="{{ item['poster_url'] }}" alt="" loading="eager" decoding="async" class="w-full h-full object-cover">
+
+                                    </div>
+
+                                % end
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                % end
+
+            </div>
+
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(2,6,23,0.35)_0%,rgba(2,6,23,0.72)_68%,rgba(2,6,23,0.86)_100%)]"></div>
+
+        </div>
+
+    % end
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <main id="home_users" class="relative z-10 flex-1 w-full max-w-xl mx-auto px-4 py-12 flex flex-col items-center justify-center">
+
+        <div id="home_box" class="w-fit min-w-[min(100%,300px)] max-w-full flex flex-col items-center gap-6">
+
+            <div class="relative w-full flex items-center">
+
+                <span class="pointer-events-none absolute left-3 z-10 text-slate-400 text-sm"><i class="fa-solid fa-magnifying-glass"></i></span>
+
+                <input id="home_search" type="text" autocomplete="off" aria-label="Search users" class="h-10 w-full bg-slate-950/90 backdrop-blur-md border-2 border-slate-700 rounded-md pl-10 pr-3 text-sm text-white shadow-[0_14px_36px_rgba(0,0,0,0.95)] outline-none focus:border-slate-500 transition-colors duration-300 select-text">
+
+            </div>
+
+            <div class="w-full flex flex-wrap items-center justify-center gap-3 min-h-10">
+
+                % for name in user_names:
+
+                    <a href="/{{ name }}" class="px-4 h-10 border-2 {{ 'border-slate-500 bg-slate-900' if name == current_user else 'border-slate-700 bg-slate-950/90 hover:bg-slate-900 hover:border-slate-500' }} backdrop-blur-md rounded-md flex items-center text-sm shadow-[0_12px_32px_rgba(0,0,0,0.95)] transition-colors duration-300 cursor-pointer">{{ name }}</a>
+
+                % end
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="/script.js"></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</body>
+
+<!------------------------------------------------------------------------------------------------->
+
+</html>
+
+<!------------------------------------------------------------------------------------------------->
