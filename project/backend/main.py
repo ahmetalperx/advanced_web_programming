@@ -16,7 +16,6 @@ users = {
     'alice' : 'alice',
     'bob' : 'bob',
     'charlie' : 'charlie',
-    'demo' : 'demo',
 }
 
 cookie_secret = os.environ.get('COOKIE_SECRET', 'change-this-session-secret')

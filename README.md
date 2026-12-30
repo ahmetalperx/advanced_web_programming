@@ -51,6 +51,7 @@ project/
 │   ├── index.html       # Home directory with diagonal poster collage backdrop & live search
 │   ├── user.html        # User profile grid, edit toolbar, trailer overlay & modals
 │   └── script.js        # Client-side state, 2D FLIP drag-and-drop, TMDB search & multi-tab sync
+├── output_1_home.png    # Feature walkthrough screenshots (1-6)
 ├── requirements.txt
 └── README.md
 ```
@@ -116,6 +117,28 @@ Each user key maps to an ordered array of watchlist entries stored cleanly with 
 
 ---
 
+### 📸 Visual Walkthrough & Feature Showcase
+
+##### 1. Home Directory (Diagonal Poster Collage & User Search) & User Profile Grid
+<p align="center">
+  <img src="project/output_1_home.png" alt="Home Directory with Diagonal Poster Collage and Search" width="49%">
+  <img src="project/output_2_profile.png" alt="User Profile Grid and Navigation Controls" width="49%">
+</p>
+
+##### 2. Full-Screen Detail Overlay (IMDb Metadata + YouTube Trailer) & Intersection Filter
+<p align="center">
+  <img src="project/output_3_overlay.png" alt="Detail Overlay with YouTube Trailer Player" width="49%">
+  <img src="project/output_4_intersection.png" alt="Intersection Comparison Filter Across Users" width="49%">
+</p>
+
+##### 3. Interactive Edit Mode (Live TMDB Search + Per-Card Controls) & Poster Picker Modal
+<p align="center">
+  <img src="project/output_5_edit_search.png" alt="Edit Mode with Live TMDB Search Results" width="49%">
+  <img src="project/output_6_poster_picker.png" alt="Multi-Poster Selection Modal" width="49%">
+</p>
+
+---
+
 ### 🚀 Running the Final Project Locally
 
 ```powershell
@@ -125,7 +148,7 @@ python backend/main.py
 ```
 
 * Open `http://127.0.0.1:7860` in your browser.
-* **Demo Accounts:** `alice` / `alice`, `bob` / `bob`, `charlie` / `charlie`, `demo` / `demo` (empty starter list).
+* **Demo Accounts:** `alice` / `alice`, `bob` / `bob`, `charlie` / `charlie`.
 * *(Optional)* Set `TMDB_API_KEY`, `OMDB_API_KEY`, and `COOKIE_SECRET` environment variables for live TMDB search and OMDb lookups (IMDb ratings still resolve via Cinemeta if `OMDB_API_KEY` is unset).
 
 ---
