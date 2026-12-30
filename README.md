@@ -3,11 +3,14 @@
 [![Course](https://img.shields.io/badge/Course-Advanced%20Web%20Programming-blue.svg)](https://www.ferit.unios.hr/)
 [![Institution](https://img.shields.io/badge/Institution-FERIT%20Osijek-red.svg)](https://www.ferit.unios.hr/)
 [![University](https://img.shields.io/badge/University-UNIOS-teal.svg)](https://www.unios.hr/)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Bottle](https://img.shields.io/badge/Backend-Bottle%20%2B%20Waitress-222222.svg)](https://bottlepy.org/)
+[![TailwindCSS](https://img.shields.io/badge/CSS-Tailwind-06B6D4.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![PHP](https://img.shields.io/badge/PHP-8.3.x-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/)
 [![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1.svg?logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-This repository contains the complete laboratory exercise solutions, execution logs, and output verifications submitted by Erasmus+ exchange student **Ahmet Alper Erdoğan** for the **Advanced Web Programming (*Napredno web programiranje*)** course at **FERIT Osijek** (Josip Juraj Strossmayer University of Osijek).
+This repository contains the **Final Course Project** and the complete **Laboratory Exercise** solutions, execution logs, and output verifications submitted by Erasmus+ exchange student **Ahmet Alper Erdoğan** for the **Advanced Web Programming (*Napredno web programiranje*)** course at **FERIT Osijek** (Josip Juraj Strossmayer University of Osijek).
 
 ---
 
@@ -22,13 +25,57 @@ This repository contains the complete laboratory exercise solutions, execution l
   * **Tea Krčmar, univ. mag. ing. comp.** ([`tea.krcmar@ferit.hr`](mailto:tea.krcmar@ferit.hr))
 * **Student:** **Ahmet Alper Erdoğan** (Erasmus+ Exchange Student)
 * **Contact E-mail:** [`ahmetalpererdogan@gmail.com`](mailto:ahmetalpererdogan@gmail.com)
-* **GitHub Repository:** [ahmetalperx/unios_ferit_advanced_web_programming](https://github.com/ahmetalperx/unios_ferit_advanced_web_programming)
+* **GitHub Repository:** [ahmetalperx/advanced_web_programming](https://github.com/ahmetalperx/advanced_web_programming)
+
+---
+
+## 🎬 Final Course Project: Movies & Series Watchlist
+
+* **Location:** [`project/`](project/)
+* **Status:** Approved by prof. dr. sc. Ivica Lukić (16 Oct 2026) & Completed
+* **Stack:** Python (`Bottle` + `Waitress` + `httpx`), JSON file persistence, HTML/SimpleTemplate, `Tailwind CSS`, Vanilla JavaScript
+
+### Key Features
+* **Home Directory (`/`):** Animated diagonal poster collage backdrop built from unique watchlist posters, live user search (`/` focus shortcut, `Enter` quick navigation, `Escape` clear), and active-user highlight.
+* **User Profiles (`/<username>`):** Responsive 2–6 column poster grid with IMDb, rating, runtime, release year, and YouTube trailer embed inside a full-screen detail overlay (keyboard arrows, previous/next, random picker).
+* **Intersection Comparison:** Logged-in users viewing another profile can toggle the intersection filter to show only titles shared between both lists.
+* **Interactive Edit Mode:**
+  * Pointer & touch 2D FLIP drag-and-drop card reordering with auto-scroll.
+  * Live TMDB search, duplicate title detection/replacement prompt, multi-poster selector modal, and metadata refresh.
+  * Optimistic concurrency control (`db_version` + `409 Conflict`) and cross-tab `localStorage` synchronization to prevent silent overwrites across open tabs.
+* **Security & Performance:** Signed HTTP cookies, sliding-window per-user and global rate limiting, in-memory TTL API caching, atomic temp-file writes (`os.fsync` + `os.replace`), and strict URL sanitization.
+
+### Project Structure & Quick Run
+
+```text
+project/
+├── backend/
+│   └── main.py          # Bottle REST API + Waitress server
+├── database/
+│   └── database.json    # Sample dataset (4 demo accounts)
+├── frontend/
+│   ├── index.html       # Home directory template
+│   ├── user.html        # Profile & overlay template
+│   └── script.js        # Client-side UI & interaction logic
+├── requirements.txt
+└── README.md
+```
+
+```powershell
+cd project
+pip install -r requirements.txt   # or: pip install bottle httpx waitress
+python backend/main.py
+```
+
+* Open `http://127.0.0.1:7860` in your browser.
+* **Demo Accounts:** `alice` / `alice`, `bob` / `bob`, `charlie` / `charlie`, `demo` / `demo` (empty starter list).
+* *(Optional)* Set `TMDB_API_KEY`, `OMDB_API_KEY`, and `COOKIE_SECRET` environment variables for live TMDB search and OMDb metadata lookups (IMDb ratings also fall back cleanly to Cinemeta when `OMDB_API_KEY` is unset).
 
 ---
 
 ## 📁 Course Obligations & Official Resources
 
-According to the consultative course requirements, obligations comprise solving **3 Laboratory Exercises** followed by an independent **Final Laravel Project**:
+According to the consultative course requirements, obligations comprise solving **3 Laboratory Exercises** followed by an independent **Final Project**:
 
 * 📄 **Laboratory Exercises Specification:** [3 Laboratory Exercises (Google Drive)](https://drive.google.com/file/d/13oNo3z0Bn2QuC5-9ek_jQVM88ROEMUNx/view)
 * 📂 **Reference Examples Folder:** [Examples Drive Repository](https://drive.google.com/open?id=1z3IXwFWSjsvIC5-VUWoniDm6_Y9m9u3h)
@@ -217,16 +264,7 @@ All accounts are pre-seeded with the password: `password123`
 
 ---
 
-## 🎯 Final Course Project (Course Requirement)
-
-As instructed by Prof. dr. sc. Ivica Lukić:
-> *"After You solve the Laboratory Exercises You should make a Laravel project (project theme is by your choice) and present it to me to pass a course."*
-
-* **Status:** Project topic to be chosen and submitted for the professor's approval following the review and evaluation of the 3 Laboratory Exercises.
-
----
-
-## 🚀 Local Setup & Installation
+## 🚀 Local Setup & Installation (Laboratory Exercises)
 
 ### Prerequisites
 * **PHP:** `8.3.x` with `pdo_mysql`, `curl`, `openssl`, `zip`, `mbstring` extensions enabled.
